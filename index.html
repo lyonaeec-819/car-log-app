@@ -517,7 +517,7 @@
               </div>
               <button class="year-arrow" onclick="changeAnnualYear(1)" title="下一年">›</button>
             </div>
-            <div class="year-progress" id="annualProgress">0 / 7 已办</div>
+            <div class="year-progress" id="annualProgress">0 / 8 已办</div>
           </div>
 
           <div id="annualList"></div>
@@ -576,6 +576,7 @@
               <option value="cn_inspect">年审验车 · 大陆验车</option>
               <option value="closed_road">办理禁区纸</option>
               <option value="company_annual">公司年审</option>
+              <option value="driver_medical">驾驶员提交身体条件证明</option>
               <option value="other_annual">其他年度事项</option>
             </select>
           </div>
@@ -882,7 +883,8 @@
         ]
       },
       { key: 'closed_road',    label: '办理禁区纸', hint: '封闭道路通行许可证续期' },
-      { key: 'company_annual', label: '公司年审', hint: '持牌公司年度审核与续期' }
+      { key: 'company_annual', label: '公司年审', hint: '持牌公司年度审核与续期' },
+      { key: 'driver_medical', label: '驾驶员提交身体条件证明', hint: '每年 8月29日—9月29日 之间提交' }
     ];
 
     const CORE_KEYS = ANNUAL_ITEMS.flatMap(x => x.children ? x.children.map(c => c.key) : [x.key]);
@@ -1506,6 +1508,7 @@
       document.getElementById('annualCategory').value = cat;
       const t = todayStr();
       document.getElementById('annualDoneDate').value = t.startsWith(String(selectedYear)) ? t : `${selectedYear}-01-01`;
+      if (cat === 'driver_medical') document.getElementById('annualDeadline').value = `${selectedYear}-09-29`;
       document.getElementById('annualSyncBorder').checked = true;
       document.getElementById('btnDeleteAnnual').style.display = 'none';
       toggleAnnualDynamic(false);
