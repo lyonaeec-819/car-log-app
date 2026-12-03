@@ -1,0 +1,10 @@
+{
+  "name": "私人车辆年志与日志",
+  "short_name": "车志",
+  "description": "私人粤港双牌车辆年志与日度事件记录本",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "orientation": "portrait-primary"
+}
